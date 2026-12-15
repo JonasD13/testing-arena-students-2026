@@ -46,6 +46,10 @@ def test_parse_measurement_without_float():
 def test_parse_measurement_too_many_semicolons():
     with pytest.raises(ValueError):
         assert parse_measurement("Köln;14:21;21.7;")
+        
+def test_parse_measurement_no_semicolons():
+    with pytest.raises(ValueError):
+        assert parse_measurement("Köln,14:21,21.7;")
     
 def test_filter_by_temperature_regular_values():
     measurements = [
@@ -56,7 +60,32 @@ def test_filter_by_temperature_regular_values():
     assert filter_by_temperature(measurements, 15.0, 20.0) == [
         ("Düsseldorf", 720, 18.5)
     ]
-
+    
+def test_filter_by_temperature_includes_borders():
+    measurements = [
+        ("Köln", 600, 10.0),
+        ("Düsseldorf", 720, 18.5),
+        ("Bonn", 900, 25.0),
+    ]
+    assert filter_by_temperature(measurements, 10.0, 18.5) == [
+        ("Köln", 600, 10.0),
+        ("Düsseldorf", 720, 18.5)
+    ]
+    
+def test_filter_by_temperature_multiple_same_measures():
+    measurements = [
+        ("Köln", 600, 10.0),
+        ("Düsseldorf", 720, 18.5),
+        ("Bonn", 900, 25.0),
+        ("Köln", 600, 10.0),
+        ("Köln", 600, 10.0),
+    ]
+    assert filter_by_temperature(measurements, 10.0, 15.5) == [
+        ("Köln", 600, 10.0),
+        ("Köln", 600, 10.0),
+        ("Köln", 600, 10.0)
+    ]
+    
 
 def test_average_temperature_regular_values():
     measurements = [
