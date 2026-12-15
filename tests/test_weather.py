@@ -135,6 +135,15 @@ def test_hottest_measurement_with_multiple_max():
     ]
     assert hottest_measurement(measurements) == ("Düsseldorf", 120, 25.5)
 
+def test_average_fucked_up_list():
+    measurements = [
+        (500, 600, 25.5),
+        ("Düsseldorf", 120, 25.5),
+        ("Bonn", 120, 25.5),
+    ]
+    with pytest.raises(ValueError):
+        assert average_temperature(measurements, "Köln")
+
 
 def test_hottest_measurement_with_unique_maximum():
     measurements = [
