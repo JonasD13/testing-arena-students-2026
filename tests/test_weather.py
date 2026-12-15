@@ -31,11 +31,18 @@ def test_parse_out_of_bounds():
         
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
-
+    
+def test_parse_measurement_lot_of_whitespaces():
+    assert parse_measurement("  Köln  ;  14:21  ;  21.7  ") == ("Köln", 861, 21.7)
+    
 def test_parse_measurement_stupid_line():
     with pytest.raises(ValueError):
         assert parse_measurement("asdhubn edf")
         
+def test_parse_measurement_without_float():
+    with pytest.raises(ValueError):
+        assert parse_measurement("Köln;14:21;217.23.32")
+    
 def test_parse_measurement_too_many_semicolons():
     with pytest.raises(ValueError):
         assert parse_measurement("Köln;14:21;21.7;")
