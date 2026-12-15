@@ -4,6 +4,7 @@ These tests deliberately cover only ordinary examples. They show how pytest work
 but they are not a sufficient test suite for the specification in SPECIFICATION.md.
 """
 import pytest
+import copy
 from weather import (
     average_temperature,
     filter_by_temperature,
@@ -50,6 +51,15 @@ def test_parse_measurement_too_many_semicolons():
 def test_parse_measurement_no_semicolons():
     with pytest.raises(ValueError):
         assert parse_measurement("Köln,14:21,21.7;")
+
+def test_filter_by_temperature_wrong_boundaries():
+    measurements = [
+        ("Köln", 600, 10.0),
+        ("Düsseldorf", 720, 18.5),
+        ("Bonn", 900, 25.0),
+    ]
+    with pytest.raises(ValueError):
+        assert filter_by_temperature(measurements, 152.0, 20.0)
     
 def test_filter_by_temperature_regular_values():
     measurements = [
@@ -71,6 +81,7 @@ def test_filter_by_temperature_includes_borders():
         ("Köln", 600, 10.0),
         ("Düsseldorf", 720, 18.5)
     ]
+    assert type(filter_by_temperature(measurements,1,59)) == list
     
 def test_filter_by_temperature_multiple_same_measures():
     measurements = [
@@ -80,11 +91,13 @@ def test_filter_by_temperature_multiple_same_measures():
         ("Köln", 600, 10.0),
         ("Köln", 600, 10.0),
     ]
+    kopieren = copy.deepcopy(measurements)
     assert filter_by_temperature(measurements, 10.0, 15.5) == [
         ("Köln", 600, 10.0),
         ("Köln", 600, 10.0),
         ("Köln", 600, 10.0)
     ]
+    assert measurements == kopieren
     
 
 def test_average_temperature_regular_values():
@@ -93,6 +106,7 @@ def test_average_temperature_regular_values():
         ("Köln", 720, 20.0),
     ]
     assert average_temperature(measurements, "Köln") == 15.0
+    
 
 
 def test_hottest_measurement_with_unique_maximum():
