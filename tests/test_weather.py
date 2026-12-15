@@ -35,7 +35,11 @@ def test_parse_measurement_regular_line():
 def test_parse_measurement_stupid_line():
     with pytest.raises(ValueError):
         assert parse_measurement("asdhubn edf")
-
+        
+def test_parse_measurement_too_many_semicolons():
+    with pytest.raises(ValueError):
+        assert parse_measurement("Köln;14:21;21.7;")
+    
 def test_filter_by_temperature_regular_values():
     measurements = [
         ("Köln", 600, 10.0),
