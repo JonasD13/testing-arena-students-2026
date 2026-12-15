@@ -106,7 +106,15 @@ def test_average_temperature_regular_values():
         ("Köln", 720, 20.0),
     ]
     assert average_temperature(measurements, "Köln") == 15.0
-    
+
+def test_average_temperature_stupid_input():
+    measurements = [
+        ("Köln", 600, 10.0),
+        ("Köln", 720, 20.0),
+    ]
+    with pytest.raises(ValueError):
+        assert average_temperature(measurements, "Kölln")
+        assert average_temperature(measurements, "köln")
 
 
 def test_hottest_measurement_with_unique_maximum():
