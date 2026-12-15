@@ -105,7 +105,9 @@ def test_average_temperature_regular_values():
         ("Köln", 600, 10.0),
         ("Köln", 720, 20.0),
     ]
+    kopieren = copy.deepcopy(measurements)
     assert average_temperature(measurements, "Köln") == 15.0
+    assert measurements == kopieren
 
 def test_average_temperature_stupid_input():
     measurements = [
@@ -124,3 +126,18 @@ def test_hottest_measurement_with_unique_maximum():
         ("Bonn", 900, 20.0),
     ]
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
+
+def test_hottest_measurement_with_multiple_max():
+    measurements = [
+        ("Köln", 600, 25.5),
+        ("Düsseldorf", 120, 25.5),
+        ("Bonn", 120, 25.5),
+    ]
+    assert hottest_measurement(measurements) == ("Düsseldorf", 120, 25.5)
+
+
+def test_hottest_measurement_with_unique_maximum():
+    measurements = [
+    ]
+    with pytest.raises(ValueError):
+        assert hottest_measurement(measurements)
